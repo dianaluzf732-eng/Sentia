@@ -1287,6 +1287,160 @@
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" fill="currentColor" style="display:inline-block;width:0.85em;height:0.85em;vertical-align:-0.125em"><path d="M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 256 73.4 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg>
     </button>
   </div>
+  <!-- Opiniones escritas (compacto, debajo de los testimonios en foto) -->
+  <style>
+#ro{position:relative;z-index:10;padding:14px 16px 24px;text-align:center}
+#ro .ro-head{margin:0;font-weight:800;font-size:.95rem;color:#0f3d26}
+#ro .ro-head b{color:#d9480f}
+#ro .ro-list{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;width:min(100%,380px);margin:10px auto 0;padding:2px 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#ro .ro-list::-webkit-scrollbar{display:none}
+#ro .ro-list:empty{display:none}
+#ro .ro-card{flex:0 0 86%;scroll-snap-align:center;background:#fff;border-radius:16px;padding:12px 14px;text-align:left;box-shadow:0 6px 16px -8px rgba(120,53,15,.35);cursor:pointer}
+#ro .ro-st{color:#f59e0b;letter-spacing:2px;font-size:.95rem;line-height:1}
+#ro .ro-txt{margin:6px 0 0;font-size:.84rem;line-height:1.4;color:#334155;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+#ro .ro-card.open .ro-txt{display:block;-webkit-line-clamp:unset}
+#ro .ro-who{margin:8px 0 0;font-size:.78rem;font-weight:800;color:#0f3d26}
+#ro .ro-who span{font-weight:600;color:#64748b}
+#ro .ro-ver{display:inline-block;margin-left:6px;font-style:normal;font-size:.68rem;font-weight:800;color:#047857;background:#d1fae5;padding:2px 8px;border-radius:99px}
+#ro .ro-btn{margin-top:8px;background:#fff;color:#0f3d26;font-weight:800;font-size:.85rem;border:2px solid #0f3d26;border-radius:999px;padding:8px 18px;cursor:pointer}
+#ro .ro-btn:disabled{opacity:.7;cursor:default}
+#ro form{width:min(100%,380px);margin:12px auto 0;background:#fff;border-radius:16px;padding:14px;text-align:left;box-shadow:0 6px 16px -8px rgba(120,53,15,.35)}
+#ro label{display:block;margin:0 0 3px;font-size:.78rem;font-weight:700;color:#0f3d26}
+#ro .ro-in{display:block;width:100%;box-sizing:border-box;padding:9px 11px;border:2px solid #e2e8f0;border-radius:12px;background:#fff;font:inherit;font-size:16px;color:#0f172a}
+#ro .ro-in:focus{outline:none;border-color:#2e9a2c}
+#ro textarea.ro-in{min-height:84px;resize:vertical}
+#ro .ro-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+#ro .ro-pick{display:flex;gap:2px;margin-bottom:8px}
+#ro .ro-pick button{background:none;border:0;padding:0 2px;font-size:1.7rem;line-height:1;color:#cbd5e1;cursor:pointer}
+#ro .ro-pick button.on{color:#f59e0b}
+#ro .ro-send{display:block;width:100%;margin-top:10px;padding:11px;border:0;border-radius:12px;background:linear-gradient(#5bbf3c,#2e9a2c);color:#fff;font-weight:800;font-size:.95rem;cursor:pointer}
+#ro .ro-msg{margin:8px 0 0;font-size:.74rem;color:#475569;text-align:center}
+  </style>
+  <div id="ro">
+    <p class="ro-head" id="roHead">&iquest;Ya lo probaste? <b>Cu&eacute;ntanos tu experiencia</b></p>
+    <div class="ro-list" id="roList"></div>
+    <button type="button" class="ro-btn" id="roToggle" aria-expanded="false" aria-controls="roForm">Deja tu opini&oacute;n</button>
+    <form id="roForm" hidden novalidate>
+      <div style="position:absolute;left:-9999px;height:0;overflow:hidden" aria-hidden="true"><label for="roWeb">No llenar</label><input class="ro-in" type="text" id="roWeb" tabindex="-1" autocomplete="off"></div>
+      <div class="ro-row">
+        <div><label for="roName">Tu nombre</label><input class="ro-in" type="text" id="roName" maxlength="60" autocomplete="name"></div>
+        <div><label for="roCity">Ciudad <em style="font-weight:500">(opcional)</em></label><input class="ro-in" type="text" id="roCity" maxlength="40"></div>
+      </div>
+      <label id="roStarsLbl">Calificaci&oacute;n</label>
+      <div class="ro-pick" id="roPick" role="radiogroup" aria-labelledby="roStarsLbl">
+        <button type="button" data-v="1" aria-label="1 estrella">&#9733;</button><button type="button" data-v="2" aria-label="2 estrellas">&#9733;</button><button type="button" data-v="3" aria-label="3 estrellas">&#9733;</button><button type="button" data-v="4" aria-label="4 estrellas">&#9733;</button><button type="button" data-v="5" aria-label="5 estrellas">&#9733;</button>
+      </div>
+      <label for="roText">Tu experiencia</label>
+      <textarea class="ro-in" id="roText" rows="3" maxlength="500"></textarea>
+      <button type="submit" class="ro-send">Enviar opini&oacute;n</button>
+      <p class="ro-msg" id="roMsg">Tu opini&oacute;n ayuda a otros clientes a decidir.</p>
+    </form>
+  </div>
+  <script>
+  (function(){
+    /* Configuración de opiniones */
+    var CFG={
+      FEED_URL:'https://script.google.com/macros/s/AKfycbw1VzsRGdnaTOc-Lq1GHoyfjnx1EHmRkHdNTXeGeXGF321LNPHbN3eKyNVAQUe0CsByDw/exec',      /* URL (GET) del Apps Script que devuelve las opiniones publicadas: [{name,city,stars,text}] */
+      POST_URL:'https://script.google.com/macros/s/AKfycbw1VzsRGdnaTOc-Lq1GHoyfjnx1EHmRkHdNTXeGeXGF321LNPHbN3eKyNVAQUe0CsByDw/exec',      /* URL (POST) para guardar opiniones nuevas (puede ser la misma del feed). OJO: no uses la de pedidos */
+      AUTOPUBLISH:false,/* false = quedan pendientes y solo el autor las ve (sin etiqueta) hasta que las apruebes; true = se publican solas */
+      WHATSAPP:'573151582163', /* si no hay POST_URL, la opinión se envía por WhatsApp */
+      PRODUCT:'Fibra Fix'
+    };
+    var $=function(i){return document.getElementById(i)};
+    var root=$('ro');if(!root)return;
+    var list=$('roList'),head=$('roHead'),tg=$('roToggle'),fm=$('roForm'),msg=$('roMsg'),pick=$('roPick');
+    var total=0,sum=0,stars=5,sending=false,loaded=false;
+    var auto=!!CFG.AUTOPUBLISH&&!!CFG.POST_URL;
+    if(!CFG.POST_URL)msg.textContent='Se abrirá WhatsApp para enviar tu opinión.';
+    else if(auto)msg.textContent='Tu opinión se publica apenas la envíes.';
+
+    function clampStars(v){return Math.max(1,Math.min(5,parseInt(v,10)||5))}
+    function setHead(){
+      if(!total)return;
+      var avg=(sum/total).toFixed(1).replace('.',',');
+      head.textContent='★ '+avg+' · '+total+(total===1?' opinión de clientes':' opiniones de clientes');
+    }
+    function add(q,pending){
+      var n=clampStars(q.stars);
+      var c=document.createElement('div');c.className='ro-card';
+      var s=document.createElement('div');s.className='ro-st';s.textContent='★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n);s.setAttribute('aria-label',n+' de 5 estrellas');
+      var p=document.createElement('p');p.className='ro-txt';p.textContent=String(q.text||'').slice(0,500);
+      var w=document.createElement('p');w.className='ro-who';w.textContent=String(q.name||'Cliente').slice(0,60);
+      if(q.city){var sp=document.createElement('span');sp.textContent=' · '+String(q.city).slice(0,40);w.appendChild(sp)}
+      if(pending)c.setAttribute('data-pend','1');
+      if(q.verified===true){var vb=document.createElement('i');vb.className='ro-ver';vb.textContent='✓ Compra verificada';w.appendChild(vb)}
+      c.appendChild(s);c.appendChild(p);c.appendChild(w);
+      c.addEventListener('click',function(){c.classList.toggle('open')});
+      if(pending){list.insertBefore(c,list.firstChild)}
+      else{list.appendChild(c);total++;sum+=n;setHead()}
+      return c;
+    }
+
+    /* Opinión pendiente: solo se muestra en el navegador de quien la escribió */
+    var KEY='ff_rev_pending',pendCard=null;
+    function readPend(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(x){return null}}
+    function dropPend(){if(pendCard&&pendCard.parentNode)pendCard.parentNode.removeChild(pendCard);pendCard=null;try{localStorage.removeItem(KEY)}catch(x){}}
+    var pend0=readPend();if(pend0&&pend0.text)pendCard=add(pend0,true);
+
+    /* Carga perezosa: solo pide las opiniones cuando la sección está por verse */
+    function load(){
+      if(loaded||!CFG.FEED_URL)return;loaded=true;
+      var ctl=window.AbortController?new AbortController():null,t=setTimeout(function(){ctl&&ctl.abort()},5000);
+      fetch(CFG.FEED_URL,ctl?{signal:ctl.signal}:{}).then(function(r){return r.json()}).then(function(a){
+        clearTimeout(t);
+        if(Array.isArray(a))a.slice(0,30).forEach(function(q){
+          if(!(q&&q.text&&q.name))return;
+          var pd=readPend();if(pd&&pd.name===q.name&&pd.text===q.text)dropPend();
+          add(q);
+        });
+      }).catch(function(){});
+    }
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){load();io.disconnect()}},{rootMargin:'500px 0px'});
+      io.observe(root);
+    }else{load()}
+
+    /* Formulario */
+    tg.addEventListener('click',function(){
+      var open=fm.hidden;fm.hidden=!open;tg.setAttribute('aria-expanded',open?'true':'false');
+      if(open)$('roName').focus();
+    });
+    function paint(){[].slice.call(pick.children).forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-v')<=stars)})}
+    pick.addEventListener('click',function(e){var b=e.target.closest('button');if(b){stars=+b.getAttribute('data-v');paint()}});
+    paint();
+    try{if(localStorage.getItem('ff_rev')){tg.textContent='¡Gracias por tu opinión!';tg.disabled=true}}catch(x){}
+    function note(t,bad){msg.textContent=t;msg.style.color=bad?'#b91c1c':''}
+    function done(){
+      fm.reset();fm.hidden=true;tg.setAttribute('aria-expanded','false');tg.disabled=true;sending=false;stars=5;paint();
+      tg.textContent='¡Gracias por tu opinión!';
+      try{localStorage.setItem('ff_rev','1')}catch(x){}
+    }
+    fm.addEventListener('submit',function(e){
+      e.preventDefault();if(sending)return;
+      var name=$('roName').value.trim(),city=$('roCity').value.trim(),text=$('roText').value.trim();
+      if($('roWeb').value){done();return}
+      if(name.length<2){note('Escribe tu nombre.',1);$('roName').focus();return}
+      if(text.length<15){note('Cuéntanos un poco más (mínimo 15 caracteres).',1);$('roText').focus();return}
+      if(CFG.POST_URL){
+        sending=true;note('Enviando…');
+        var b=new URLSearchParams();
+        b.append('tipo','opinion');b.append('Date',new Date().toLocaleString('es-CO',{timeZone:'America/Bogota'}));
+        b.append('name',name);b.append('city',city);b.append('stars',stars);b.append('text',text);
+        b.append('product',CFG.PRODUCT);b.append('estado',auto?'Publicada':'Pendiente');
+        fetch(CFG.POST_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:b.toString()})
+          .then(function(){
+            var q={name:name,city:city,stars:stars,text:text};
+            if(auto){add(q);list.scrollTo({left:list.scrollWidth,behavior:'smooth'})}
+            else{try{localStorage.setItem(KEY,JSON.stringify(q))}catch(x){}pendCard=add(q,true);list.scrollTo({left:0,behavior:'smooth'})}
+            done()})
+          .catch(function(){sending=false;note('No pudimos enviar tu opinión. Inténtalo de nuevo.',1)});
+      }else if(CFG.WHATSAPP){
+        var m='Mi opinión sobre '+CFG.PRODUCT+' ('+stars+'/5): '+text+' — '+name+(city?', '+city:'');
+        window.open('https://wa.me/'+CFG.WHATSAPP+'?text='+encodeURIComponent(m),'_blank','noopener');done();
+      }else{note('El envío de opiniones aún no está disponible.',1)}
+    });
+  })();
+  </script>
   </div>
 
   <script>
