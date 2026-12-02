@@ -1302,7 +1302,10 @@
 #ro .ro-who{margin:8px 0 0;font-size:.78rem;font-weight:800;color:#0f3d26}
 #ro .ro-who span{font-weight:600;color:#64748b}
 #ro .ro-ver{display:inline-block;margin-left:6px;font-style:normal;font-size:.68rem;font-weight:800;color:#047857;background:#d1fae5;padding:2px 8px;border-radius:99px}
-#ro .ro-btn{margin-top:8px;background:#fff;color:#0f3d26;font-weight:800;font-size:.85rem;border:2px solid #0f3d26;border-radius:999px;padding:8px 18px;cursor:pointer}
+#ro .ro-bar{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px}
+#ro .ro-arr{display:none;width:36px;height:36px;padding:0;border-radius:50%;background:#fff;border:1px solid #e2e8f0;box-shadow:0 2px 6px rgba(0,0,0,.12);color:#334155;font-size:1.3rem;line-height:1;cursor:pointer}
+#ro .ro-arr.show{display:block}
+#ro .ro-btn{background:#fff;color:#0f3d26;font-weight:800;font-size:.85rem;border:2px solid #0f3d26;border-radius:999px;padding:8px 18px;cursor:pointer}
 #ro .ro-btn:disabled{opacity:.7;cursor:default}
 #ro form{width:min(100%,380px);margin:12px auto 0;background:#fff;border-radius:16px;padding:14px;text-align:left;box-shadow:0 6px 16px -8px rgba(120,53,15,.35)}
 #ro label{display:block;margin:0 0 3px;font-size:.78rem;font-weight:700;color:#0f3d26}
@@ -1319,7 +1322,11 @@
   <div id="ro">
     <p class="ro-head" id="roHead">&iquest;Ya lo probaste? <b>Cu&eacute;ntanos tu experiencia</b></p>
     <div class="ro-list" id="roList"></div>
-    <button type="button" class="ro-btn" id="roToggle" aria-expanded="false" aria-controls="roForm">Deja tu opini&oacute;n</button>
+    <div class="ro-bar">
+      <button type="button" class="ro-arr" id="roPrev" aria-label="Opini&oacute;n anterior">&lsaquo;</button>
+      <button type="button" class="ro-btn" id="roToggle" aria-expanded="false" aria-controls="roForm">Deja tu opini&oacute;n</button>
+      <button type="button" class="ro-arr" id="roNext" aria-label="Opini&oacute;n siguiente">&rsaquo;</button>
+    </div>
     <form id="roForm" hidden novalidate>
       <div style="position:absolute;left:-9999px;height:0;overflow:hidden" aria-hidden="true"><label for="roWeb">No llenar</label><input class="ro-in" type="text" id="roWeb" tabindex="-1" autocomplete="off"></div>
       <div class="ro-row">
@@ -1348,12 +1355,22 @@
     };
     var $=function(i){return document.getElementById(i)};
     var root=$('ro');if(!root)return;
-    var list=$('roList'),head=$('roHead'),tg=$('roToggle'),fm=$('roForm'),msg=$('roMsg'),pick=$('roPick');
+    var list=$('roList'),head=$('roHead'),tg=$('roToggle'),fm=$('roForm'),msg=$('roMsg'),pick=$('roPick'),prev=$('roPrev'),next=$('roNext');
     var total=0,sum=0,stars=5,sending=false,loaded=false;
     var auto=!!CFG.AUTOPUBLISH&&!!CFG.POST_URL;
     if(!CFG.POST_URL)msg.textContent='Se abrirá WhatsApp para enviar tu opinión.';
     else if(auto)msg.textContent='Tu opinión se publica apenas la envíes.';
 
+    function navUpdate(){var on=list.children.length>1;prev.classList.toggle('show',on);next.classList.toggle('show',on)}
+    function go(d){
+      var c=list.firstElementChild;if(!c)return;
+      var max=list.scrollWidth-list.clientWidth,step=c.offsetWidth+10;
+      if(d>0&&list.scrollLeft>=max-4)list.scrollTo({left:0,behavior:'smooth'});
+      else if(d<0&&list.scrollLeft<=4)list.scrollTo({left:max,behavior:'smooth'});
+      else list.scrollBy({left:d*step,behavior:'smooth'});
+    }
+    prev.addEventListener('click',function(){go(-1)});
+    next.addEventListener('click',function(){go(1)});
     function clampStars(v){return Math.max(1,Math.min(5,parseInt(v,10)||5))}
     function setHead(){
       if(!total)return;
@@ -1373,13 +1390,14 @@
       c.addEventListener('click',function(){c.classList.toggle('open')});
       if(pending){list.insertBefore(c,list.firstChild)}
       else{list.appendChild(c);total++;sum+=n;setHead()}
+      navUpdate();
       return c;
     }
 
     /* Opinión pendiente: solo se muestra en el navegador de quien la escribió */
     var KEY='ff_rev_pending',pendCard=null;
     function readPend(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(x){return null}}
-    function dropPend(){if(pendCard&&pendCard.parentNode)pendCard.parentNode.removeChild(pendCard);pendCard=null;try{localStorage.removeItem(KEY)}catch(x){}}
+    function dropPend(){if(pendCard&&pendCard.parentNode)pendCard.parentNode.removeChild(pendCard);pendCard=null;navUpdate();try{localStorage.removeItem(KEY)}catch(x){}}
     var pend0=readPend();if(pend0&&pend0.text)pendCard=add(pend0,true);
 
     /* Carga perezosa: solo pide las opiniones cuando la sección está por verse */
@@ -1552,7 +1570,6 @@
     <div class="ff-club">
       <svg class="ff-ic" style="width:32px;height:32px;margin:0 auto 0" viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="26" width="40" height="26" rx="5" fill="#fff3dc" stroke="#ecd9a8" stroke-width="2"/><rect x="10" y="20" width="44" height="10" rx="4" fill="#fff" stroke="#ecd9a8" stroke-width="2"/><rect x="29" y="20" width="6" height="32" fill="#ff8a1f"/><path d="M32 20c-4-9-14-8-12-3s9 3 12 3zM32 20c4-9 14-8 12-3s-9 3-12 3z" fill="none" stroke="#ff8a1f" stroke-width="3"/></svg>
       <h3>Con tu compra, <b>accedes al Club Fibra Fix</b></h3>
-      <p>Disfruta de bonos, obsequios y más beneficios.</p>
       <div class="ff-pills">
         <span class="ff-pill"><i style="background:#ff8a1f"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.600 5.800 21.100l1.400-7L2 9.300l7-.8z"/></svg></i>Bonos</span>
         <span class="ff-pill"><i style="background:#34a853"><svg viewBox="0 0 24 24" fill="#fff"><path d="M3 9h18v4H3zM4 14h16v7H4zM11 9h2v12h-2z" opacity=".95"/></svg></i>Obsequios</span>
