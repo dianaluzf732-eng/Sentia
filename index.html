@@ -1364,13 +1364,9 @@
       else if(d<0&&list.scrollLeft<=4)list.scrollTo({left:max,behavior:'smooth'});
       else list.scrollBy({left:d*step,behavior:'smooth'});
     }
-    /* Pase automático lento: el tiempo depende del largo de cada opinión (mínimo 10 s) y se detiene del todo si la persona toca algo */
+    /* Pase automático cada 5 s; se detiene del todo si la persona toca algo */
     var tm=null,seen=false,stopped=false,still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function delay(){
-      var c=list.firstElementChild;if(!c)return 12000;
-      var i=Math.round(list.scrollLeft/(c.offsetWidth+10)),k=list.children[i]||c;
-      return Math.min(22000,Math.max(10000,5000+(k.textContent||'').length*90));
-    }
+    function delay(){return 5000} /* segundos entre opiniones, en milisegundos */
     function autoPlay(on){
       clearTimeout(tm);tm=null;if(!on||still||stopped)return;
       tm=setTimeout(function(){if(list.children.length>1&&fm.hidden)go(1);autoPlay(seen)},delay());
