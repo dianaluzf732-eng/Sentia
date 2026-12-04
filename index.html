@@ -343,6 +343,25 @@
 
   <!-- Hero Section -->
   <section class="gradient-hero text-white py-10 md:py-16 px-4 sm:px-6 relative overflow-hidden">
+    <!-- NAVIDAD: para quitarla en enero borra desde aquí hasta "FIN NAVIDAD" -->
+    <style id="xmas">
+      .gradient-hero>.max-w-2xl{position:relative;z-index:2}
+      .xm{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+      .xm-lights{position:absolute;top:0;left:0;right:0;height:20px}
+      .xm-lights svg{display:block;width:100%;height:14px}
+      .xm-lights i{position:absolute;top:5px;width:5px;height:4px;margin-left:-2.5px;border-radius:1px;background:repeating-linear-gradient(180deg,#1d4a2c 0 1px,#306e45 1px 2px);transform-origin:50% 0;transform:rotate(var(--r,0deg))}
+      .xm-lights i::before{content:"";position:absolute;left:-1px;top:4px;width:7px;height:10px;border-radius:50% 50% 50% 50%/38% 38% 62% 62%;background:radial-gradient(circle at 38% 30%,#fffbe0 0 14%,#ffe46b 42%,#ffbf1f 88%,#e59a00 100%);box-shadow:0 0 5px 2px rgba(255,205,60,.5),0 0 10px 3px rgba(255,190,40,.22);animation:xmTw var(--d,3s) ease-in-out infinite;animation-delay:inherit}
+      .xm-lights i::after{content:"";position:absolute;left:.8px;top:6px;width:2px;height:3px;border-radius:50%;background:rgba(255,255,255,.8);transform:rotate(18deg)}
+      .xm-snow b{position:absolute;top:-10px;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.85;animation:xmFall linear infinite}
+            @keyframes xmTw{0%,38%{opacity:1}44%,62%{opacity:.14}70%,100%{opacity:1}}
+      @keyframes xmFall{to{transform:translate3d(var(--dx),1100px,0)}}
+      @media (prefers-reduced-motion:reduce){.xm-snow{display:none}.xm-lights i::before{animation:none}}
+    </style>
+    <div class="xm" aria-hidden="true">
+      <div class="xm-lights"><svg viewBox="0 0 396 14" preserveAspectRatio="none"><path d="M0 2 Q 12.38 11 24.75 2 Q 37.12 11 49.50 2 Q 61.88 11 74.25 2 Q 86.62 11 99.00 2 Q 111.38 11 123.75 2 Q 136.12 11 148.50 2 Q 160.88 11 173.25 2 Q 185.62 11 198.00 2 Q 210.38 11 222.75 2 Q 235.12 11 247.50 2 Q 259.88 11 272.25 2 Q 284.62 11 297.00 2 Q 309.38 11 321.75 2 Q 334.12 11 346.50 2 Q 358.88 11 371.25 2 Q 383.62 11 396.00 2" fill="none" stroke="#0d2417" stroke-width="1.3"/></svg><i style="--r:-5deg;left:3.12%;--d:2.7s;animation-delay:-0.00s"></i><i style="--r:4deg;left:9.38%;--d:3.5s;animation-delay:-0.90s"></i><i style="--r:-3deg;left:15.62%;--d:4.2s;animation-delay:-1.80s"></i><i style="--r:6deg;left:21.88%;--d:3.1s;animation-delay:-2.70s"></i><i style="--r:-6deg;left:28.12%;--d:3.9s;animation-delay:-3.60s"></i><i style="--r:3deg;left:34.38%;--d:2.9s;animation-delay:-1.60s"></i><i style="--r:-4deg;left:40.62%;--d:4.6s;animation-delay:-0.80s"></i><i style="--r:5deg;left:46.88%;--d:3.3s;animation-delay:-3.00s"></i><i style="--r:-5deg;left:53.12%;--d:2.5s;animation-delay:-2.20s"></i><i style="--r:4deg;left:59.38%;--d:4.0s;animation-delay:-0.10s"></i><i style="--r:-3deg;left:65.62%;--d:3.7s;animation-delay:-1.60s"></i><i style="--r:6deg;left:71.88%;--d:3.0s;animation-delay:-0.90s"></i><i style="--r:-6deg;left:78.12%;--d:4.4s;animation-delay:-2.00s"></i><i style="--r:3deg;left:84.38%;--d:2.8s;animation-delay:-0.50s"></i><i style="--r:-4deg;left:90.62%;--d:3.6s;animation-delay:-1.80s"></i><i style="--r:5deg;left:96.88%;--d:4.1s;animation-delay:-1.20s"></i></div>
+      <div class="xm-snow"><b style="left:43%;--s:4px;--dx:30px;animation-duration:9s;animation-delay:-2s"></b><b style="left:70%;--s:3px;--dx:15px;animation-duration:9s;animation-delay:-16s"></b><b style="left:29%;--s:3px;--dx:-30px;animation-duration:15s;animation-delay:-13s"></b><b style="left:10%;--s:4px;--dx:-30px;animation-duration:17s;animation-delay:-13s"></b><b style="left:9%;--s:6px;--dx:-30px;animation-duration:12s;animation-delay:-1s"></b><b style="left:75%;--s:6px;--dx:30px;animation-duration:9s;animation-delay:-7s"></b><b style="left:7%;--s:6px;--dx:-15px;animation-duration:13s;animation-delay:-13s"></b><b style="left:20%;--s:6px;--dx:-30px;animation-duration:13s;animation-delay:-5s"></b><b style="left:15%;--s:6px;--dx:-15px;animation-duration:14s;animation-delay:-3s"></b><b style="left:72%;--s:3px;--dx:-30px;animation-duration:12s;animation-delay:-15s"></b><b style="left:89%;--s:6px;--dx:30px;animation-duration:14s;animation-delay:-14s"></b><b style="left:76%;--s:5px;--dx:15px;animation-duration:13s;animation-delay:-7s"></b><b style="left:25%;--s:4px;--dx:-30px;animation-duration:13s;animation-delay:-16s"></b><b style="left:65%;--s:4px;--dx:30px;animation-duration:13s;animation-delay:-2s"></b><b style="left:17%;--s:6px;--dx:30px;animation-duration:11s;animation-delay:-10s"></b><b style="left:21%;--s:5px;--dx:30px;animation-duration:9s;animation-delay:-2s"></b><b style="left:73%;--s:6px;--dx:15px;animation-duration:14s;animation-delay:-11s"></b><b style="left:78%;--s:5px;--dx:30px;animation-duration:10s;animation-delay:-2s"></b></div>
+    </div>
+    <!-- FIN NAVIDAD -->
     <div class="max-w-2xl mx-auto flex flex-col items-center gap-5 text-center">
 
       <div class="inline-flex items-center gap-2 bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 font-semibold text-xs px-3.5 py-1.5 rounded-full">
@@ -355,14 +374,14 @@
       </h1>
 
       <p class="text-white/90 text-sm sm:text-base leading-relaxed">
-        Restaura tu tr&aacute;nsito intestinal, deshincha tu abdomen de forma natural, protege tu colon y devu&eacute;lvele su bienestar y evita peores consecuencias desde la primera semana con <strong class="text-emerald-400">Fibra Fix&reg;</strong>. Sin c&oacute;licos ni laxantes irritantes.
+        Restaura tu tr&aacute;nsito intestinal y <strong class="text-white">dile adi&oacute;s al estre&ntilde;imiento</strong>, deshincha tu abdomen de forma natural y reduce medidas, protege tu colon y devu&eacute;lvele su bienestar y evita peores consecuencias con <strong class="text-emerald-400">Fibra Fix&reg;</strong> desde la primera semana. Sin c&oacute;licos ni laxantes irritantes.
       </p>
 
       <p class="text-white/80 text-sm leading-relaxed">
         Suplemento natural ideal para <strong class="text-white">colon irritable, h&iacute;gado graso, colesterol alto, gastritis, estre&ntilde;imiento cr&oacute;nico, hemorroides</strong> o si tienes <strong class="text-white">dificultad para bajar de peso</strong>.
       </p>
 
-      <div class="grid grid-cols-2 gap-x-6 gap-y-2 text-xs sm:text-sm text-white w-full max-w-xs mx-auto text-left">
+      <div class="grid grid-cols-2 gap-x-5 gap-y-3 w-full mx-auto text-left" style="max-width:22rem;font-size:1rem;font-weight:700;color:#fcd34d">
         <div class="flex items-center gap-1.5">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="text-emerald-400 shrink-0" style="display:inline-block;width:1em;height:1em;vertical-align:-0.125em"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg>
           <span>Sin efecto laxante</span>
@@ -381,9 +400,9 @@
         </div>
       </div>
 
-      <div class="flex items-center justify-center gap-1.5 text-xs sm:text-sm text-white">
+      <div class="flex items-center justify-center gap-1.5" style="font-size:1rem;font-weight:700;color:#fcd34d">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="text-emerald-400 shrink-0" style="display:inline-block;width:1em;height:1em;vertical-align:-0.125em"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg>
-        <span>Pagas al recibir</span>
+        <span>Limpia colon, h&iacute;gado</span>
       </div>
 
       <div class="flex items-center justify-center gap-2 text-xs text-amber-300 font-medium">
@@ -393,7 +412,7 @@
     </div>
   </section>
 
-  <div class="w-full h-8 sm:h-12" style="background: linear-gradient(to bottom, #0b2013 0%, #0b2013 15%, #dff3e7 85%, #dff3e7 100%);"></div>
+  <div class="w-full h-8 sm:h-12" style="background: linear-gradient(to bottom, #064e3b 0%, #dff3e7 100%);"></div>
 
   <!-- Symptoms Section -->
   <section class="max-w-6xl mx-auto py-16 px-4">
@@ -1191,13 +1210,13 @@
   </script>
 
   <!-- Testimonios en foto (capturas reales de clientes) -->
-  <div class="w-full h-8 sm:h-12" style="background: linear-gradient(to bottom, #f7ecd3 0%, #f7ecd3 12%, #ffe9c7 88%, #ffe9c7 100%);"></div>
-  <div class="w-full relative isolate overflow-hidden animated-gradient-bg cv-auto" style="background-image: linear-gradient(120deg, #ffe9c7, #ffe3bf, #ffd9a8, #ffe3bf);">
+  <div class="w-full h-8 sm:h-12" style="background:#f7ecd3;"></div>
+  <div class="w-full relative isolate overflow-hidden animated-gradient-bg cv-auto" style="background-image: linear-gradient(120deg, #f7ecd3, #f3e5c5, #f7ecd3, #f3e5c5);">
   <h2 style="text-align:center;padding:22px 16px 10px;margin:0;font-weight:900;color:#0f3d26;font-size:clamp(1.3rem,5.5vw,1.8rem);line-height:1.15;position:relative;z-index:10">Qué dicen nuestros <span style="color:#d9480f">clientes</span></h2>
   <p style="text-align:center;margin:0;padding:0 16px;font-size:.82rem;font-weight:700;color:#3d5a47;position:relative;z-index:10">Usa las flechas para ver m&aacute;s testimonios &darr;</p>
   <div class="relative w-full z-10" style="padding:6px 16px 0;">
       <div id="testimonialsSlider" class="relative overflow-hidden mx-auto"
-           style="width:min(100%,380px);aspect-ratio:9/16;background:#fff;border:8px solid #fff;border-radius:28px;box-shadow:0 0 0 3px #fbbf24,0 22px 45px -12px rgba(120,53,15,.4);">
+           style="width:min(100%,380px);aspect-ratio:9/16;background:#fff;border:8px solid #fff;border-radius:28px;box-shadow:0 0 0 2px #ecd9ae,0 18px 36px -14px rgba(120,53,15,.25);">
         <div class="testimonial-slide absolute inset-0 transition-opacity duration-500" style="background:#000;border-radius:18px;overflow:hidden">
           <video id="testimonialVideo" controls muted loop playsinline preload="none" data-poster="./images/testimonio-video.jpg?v=3" class="w-full h-full object-cover" style="border-radius:18px;background:#000">
             <source src="./images/testimonio-video.mp4?v=3" type="video/mp4">
@@ -1558,7 +1577,7 @@
 .ff-steps .ff-step p{margin:2px 0 0;font-size:.66rem;line-height:1.25}
 }
 </style>
-  <div style="height:18px;background:linear-gradient(#ffe3bf,#f6fbe9)"></div>
+  <div style="height:18px;background:linear-gradient(#f7ecd3,#f6fbe9)"></div>
   <div class="ff-bg">
   <section class="ff-wrap" id="pasos">
     <h2 class="ff-h">Método virtual <b>Fibra&nbsp;Fix</b> 21&nbsp;Días</h2>
