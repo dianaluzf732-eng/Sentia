@@ -1314,6 +1314,11 @@
 #ro .ro-list{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;width:min(100%,380px);margin:10px auto 0;padding:2px 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 #ro .ro-list::-webkit-scrollbar{display:none}
 #ro .ro-list:empty{display:none}
+#ro .ro-skel{cursor:default;pointer-events:none}
+#ro .ro-skel i{display:block;height:11px;border-radius:6px;background:linear-gradient(90deg,#e2e8f0 25%,#f1f5f9 50%,#e2e8f0 75%);background-size:200% 100%;animation:roSk 1.2s linear infinite;margin-top:8px}
+#ro .ro-skel i:first-child{width:35%;margin-top:0}
+#ro .ro-skel i:last-child{width:50%}
+@keyframes roSk{to{background-position:-200% 0}}
 #ro .ro-card{flex:0 0 86%;scroll-snap-align:center;background:#fff;border-radius:16px;padding:12px 14px;text-align:left;box-shadow:0 6px 16px -8px rgba(120,53,15,.35);cursor:pointer}
 #ro .ro-st{color:#f59e0b;letter-spacing:2px;font-size:.95rem;line-height:1}
 #ro .ro-txt{margin:6px 0 0;font-size:.84rem;line-height:1.4;color:#334155;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
@@ -1397,11 +1402,14 @@
     list.addEventListener('mouseenter',function(){autoPlay(false)});
     list.addEventListener('mouseleave',function(){autoPlay(seen)});
     function clampStars(v){return Math.max(1,Math.min(5,parseInt(v,10)||5))}
+    var rate=document.createElement('p');rate.id='roRate';rate.style.cssText='margin:4px 0 0;font-weight:800;font-size:.85rem;color:#0f3d26';rate.hidden=true;
+    head.parentNode.insertBefore(rate,head.nextSibling);
     function setHead(){
       if(!total)return;
       var avg=(sum/total).toFixed(1).replace('.',',');
-      head.textContent='★ '+avg+' · '+total+(total===1?' opinión de clientes':' opiniones de clientes');
-    }
+      rate.innerHTML='<span style="color:#f59e0b">★</span> '+avg+' · '+total+(total===1?' opinión de clientes':' opiniones de clientes');
+      rate.hidden=false;
+    } /* el título se queda fijo y el promedio va en una línea aparte */
     function add(q,pending){
       var n=clampStars(q.stars);
       var c=document.createElement('div');c.className='ro-card';
@@ -1424,23 +1432,31 @@
     function dropPend(){if(pendCard&&pendCard.parentNode)pendCard.parentNode.removeChild(pendCard);pendCard=null;try{localStorage.removeItem(KEY)}catch(x){}}
     var pend0=readPend();if(pend0&&pend0.text)pendCard=add(pend0,true);
 
-    /* Carga perezosa: solo pide las opiniones cuando la sección está por verse */
+    /* Marcador gris mientras llegan las opiniones */
+    var sk=document.createElement('div');sk.className='ro-card ro-skel';
+    sk.innerHTML='<i></i><i></i><i></i><i></i>';
+    list.appendChild(sk);
+    function dropSk(){if(sk&&sk.parentNode){sk.parentNode.removeChild(sk)}sk=null}
     function load(){
       if(loaded||!CFG.FEED_URL)return;loaded=true;
-      var ctl=window.AbortController?new AbortController():null,t=setTimeout(function(){ctl&&ctl.abort()},5000);
+      var ctl=window.AbortController?new AbortController():null,t=setTimeout(function(){ctl&&ctl.abort()},8000);
       fetch(CFG.FEED_URL,ctl?{signal:ctl.signal}:{}).then(function(r){return r.json()}).then(function(a){
         clearTimeout(t);
+        dropSk();
         if(Array.isArray(a))a.slice(0,30).forEach(function(q){
           if(!(q&&q.text&&q.name))return;
           var pd=readPend();if(pd&&pd.name===q.name&&pd.text===q.text)dropPend();
           add(q);
         });
-      }).catch(function(){});
+      }).catch(function(){dropSk()});
     }
+    /* Se piden apenas termina de cargar la página, sin esperar a que el cliente llegue a la sección */
+    if(document.readyState==='complete')setTimeout(load,5000);
+    else window.addEventListener('load',function(){setTimeout(load,5000)});
     if('IntersectionObserver' in window){
-      var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){load();io.disconnect()}},{rootMargin:'500px 0px'});
+      var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){load();io.disconnect()}},{rootMargin:'800px 0px'});
       io.observe(root);
-    }else{load()}
+    }
 
     /* Formulario */
     tg.addEventListener('click',function(){
