@@ -475,14 +475,14 @@
 
   <!-- Videos cortos tipo GIF, pegados lado a lado (se reproducen solos, en silencio, al verlos) -->
   <div style="width:100%;padding:4px 0 56px">
-    <div style="display:flex;gap:0;width:100%;margin:0">
-      <div style="flex:1 1 0;min-width:0;aspect-ratio:2/3;max-height:640px;background:#0b1020;overflow:hidden">
+    <div style="display:flex;gap:0;width:100%;max-width:900px;margin:0 auto;align-items:stretch">
+      <div style="flex:2 1 0;min-width:0;aspect-ratio:3/2;background:#0b1020;overflow:hidden">
         <video id="inflamacionVideo" class="gifVideo" muted loop playsinline preload="none" data-poster="./images/video-inflamacion-2.jpg" aria-label="No es grasa, es inflamación" style="width:100%;height:100%;object-fit:cover;display:block">
           <source src="./images/video-inflamacion-2.mp4" type="video/mp4">
         </video>
       </div>
-      <div style="flex:1 1 0;min-width:0;aspect-ratio:2/3;max-height:640px;background:#0b1020;overflow:hidden">
-        <video id="inflamacionVideo2" class="gifVideo" muted loop playsinline preload="none" data-poster="./images/video-gif-2.jpg" aria-hidden="true" style="width:100%;height:100%;object-fit:cover;display:block">
+      <div style="flex:1 1 0;min-width:0;background:#0b1020;overflow:hidden;position:relative">
+        <video id="inflamacionVideo2" class="gifVideo" muted loop playsinline preload="none" data-poster="./images/video-gif-2.jpg" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
           <source src="./images/video-gif-2.mp4" type="video/mp4">
         </video>
       </div>
