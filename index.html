@@ -473,30 +473,38 @@
     </div>
   </section>
 
-  <!-- Video corto: inflamacion (se reproduce solo, en silencio, al verlo) -->
-  <div style="width:100%;margin:0 auto;padding:4px 0 56px">
-    <div style="aspect-ratio:3/2;max-height:560px;width:100%;background:#0b1020;overflow:hidden">
-      <video id="inflamacionVideo" muted loop playsinline preload="none" data-poster="./images/video-inflamacion-2.jpg" aria-label="No es grasa, es inflamación" style="width:100%;height:100%;object-fit:cover;display:block">
-        <source src="./images/video-inflamacion-2.mp4" type="video/mp4">
-      </video>
+  <!-- Videos cortos tipo GIF, pegados lado a lado (se reproducen solos, en silencio, al verlos) -->
+  <div style="width:100%;padding:4px 0 56px">
+    <div style="display:flex;gap:0;width:100%;margin:0">
+      <div style="flex:1 1 0;min-width:0;aspect-ratio:2/3;max-height:640px;background:#0b1020;overflow:hidden">
+        <video id="inflamacionVideo" class="gifVideo" muted loop playsinline preload="none" data-poster="./images/video-inflamacion-2.jpg" aria-label="No es grasa, es inflamación" style="width:100%;height:100%;object-fit:cover;display:block">
+          <source src="./images/video-inflamacion-2.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div style="flex:1 1 0;min-width:0;aspect-ratio:2/3;max-height:640px;background:#0b1020;overflow:hidden">
+        <video id="inflamacionVideo2" class="gifVideo" muted loop playsinline preload="none" data-poster="./images/video-gif-2.jpg" aria-hidden="true" style="width:100%;height:100%;object-fit:cover;display:block">
+          <source src="./images/video-gif-2.mp4" type="video/mp4">
+        </video>
+      </div>
     </div>
   </div>
   <script>
     (function () {
-      var v = document.getElementById('inflamacionVideo');
-      if (!v) return;
+      var vids = document.querySelectorAll('video.gifVideo');
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      function setPoster() { if (v.dataset.poster && !v.poster) v.poster = v.dataset.poster; }
-      if (!('IntersectionObserver' in window)) { setPoster(); v.controls = true; return; }
-      var near = new IntersectionObserver(function (en) {
-        if (en[0].isIntersecting) { near.disconnect(); setPoster(); }
-      }, { rootMargin: '1200px 0px' });
-      near.observe(v);
-      if (reduce) { v.controls = true; return; }
-      new IntersectionObserver(function (en) {
-        if (en[0].isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-        else v.pause();
-      }, { threshold: 0.4 }).observe(v);
+      Array.prototype.forEach.call(vids, function (v) {
+        function setPoster() { if (v.dataset.poster && !v.poster) v.poster = v.dataset.poster; }
+        if (!('IntersectionObserver' in window)) { setPoster(); v.controls = true; return; }
+        var near = new IntersectionObserver(function (en) {
+          if (en[0].isIntersecting) { near.disconnect(); setPoster(); }
+        }, { rootMargin: '1200px 0px' });
+        near.observe(v);
+        if (reduce) { v.controls = true; return; }
+        new IntersectionObserver(function (en) {
+          if (en[0].isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+          else v.pause();
+        }, { threshold: 0.4 }).observe(v);
+      });
     })();
   </script>
 
