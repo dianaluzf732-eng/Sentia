@@ -1341,7 +1341,7 @@
 #ro textarea.ro-in{min-height:84px;resize:vertical}
 #ro .ro-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
 #ro .ro-pick{display:flex;gap:2px;margin-bottom:8px}
-#ro .ro-pick button{background:none;border:0;padding:0 2px;font-size:1.7rem;line-height:1;color:#cbd5e1;cursor:pointer}
+#ro .ro-pick button{background:none;border:0;padding:0 2px;font-size:1.9rem;line-height:1;color:#cbd5e1;cursor:pointer}
 #ro .ro-pick button.on{color:#f59e0b}
 #ro .ro-send{display:block;width:100%;margin-top:10px;padding:11px;border:0;border-radius:12px;background:linear-gradient(#5bbf3c,#2e9a2c);color:#fff;font-weight:800;font-size:.95rem;cursor:pointer}
 #ro .ro-msg{margin:8px 0 0;font-size:.74rem;color:#475569;text-align:center}
@@ -1358,7 +1358,7 @@
         <div><label for="roName">Tu nombre</label><input class="ro-in" type="text" id="roName" maxlength="60" autocomplete="name"></div>
         <div><label for="roCity">Ciudad <em style="font-weight:500">(opcional)</em></label><input class="ro-in" type="text" id="roCity" maxlength="40"></div>
       </div>
-      <label id="roStarsLbl">Calificaci&oacute;n</label>
+      <label id="roStarsLbl">Calificaci&oacute;n <em style="font-weight:500">(toca las estrellas)</em></label>
       <div class="ro-pick" id="roPick" role="radiogroup" aria-labelledby="roStarsLbl">
         <button type="button" data-v="1" aria-label="1 estrella">&#9733;</button><button type="button" data-v="2" aria-label="2 estrellas">&#9733;</button><button type="button" data-v="3" aria-label="3 estrellas">&#9733;</button><button type="button" data-v="4" aria-label="4 estrellas">&#9733;</button><button type="button" data-v="5" aria-label="5 estrellas">&#9733;</button>
       </div>
@@ -1381,7 +1381,7 @@
     var $=function(i){return document.getElementById(i)};
     var root=$('ro');if(!root)return;
     var list=$('roList'),head=$('roHead'),tg=$('roToggle'),fm=$('roForm'),msg=$('roMsg'),pick=$('roPick');
-    var total=0,sum=0,stars=5,sending=false,loaded=false;
+    var total=0,sum=0,stars=0,sending=false,loaded=false;
     var auto=!!CFG.AUTOPUBLISH&&!!CFG.POST_URL;
     if(!CFG.POST_URL)msg.textContent='Se abrirá WhatsApp para enviar tu opinión.';
     else if(auto)msg.textContent='Tu opinión se publica apenas la envíes.';
@@ -1468,13 +1468,15 @@
       var open=fm.hidden;fm.hidden=!open;tg.setAttribute('aria-expanded',open?'true':'false');
       if(open)$('roName').focus();
     });
-    function paint(){[].slice.call(pick.children).forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-v')<=stars)})}
+    function paint(h){var n=h||stars;[].slice.call(pick.children).forEach(function(b){var on=+b.getAttribute('data-v')<=n;b.classList.toggle('on',on);b.textContent='\u2605'})}
     pick.addEventListener('click',function(e){var b=e.target.closest('button');if(b){stars=+b.getAttribute('data-v');paint()}});
+    pick.addEventListener('mouseover',function(e){var b=e.target.closest('button');if(b)paint(+b.getAttribute('data-v'))});
+    pick.addEventListener('mouseleave',function(){paint()});
     paint();
     try{if(localStorage.getItem('ff_rev')){tg.textContent='¡Gracias por tu opinión!';tg.disabled=true}}catch(x){}
     function note(t,bad){msg.textContent=t;msg.style.color=bad?'#b91c1c':''}
     function done(){
-      fm.reset();fm.hidden=true;tg.setAttribute('aria-expanded','false');tg.disabled=true;sending=false;stars=5;paint();
+      fm.reset();fm.hidden=true;tg.setAttribute('aria-expanded','false');tg.disabled=true;sending=false;stars=0;paint();
       tg.textContent='¡Gracias por tu opinión!';
       try{localStorage.setItem('ff_rev','1')}catch(x){}
     }
@@ -1483,6 +1485,7 @@
       var name=$('roName').value.trim(),city=$('roCity').value.trim(),text=$('roText').value.trim();
       if($('roWeb').value){done();return}
       if(name.length<2){note('Escribe tu nombre.',1);$('roName').focus();return}
+      if(!stars){note('Toca las estrellas para dar tu calificación.',1);return}
       if(text.length<15){note('Cuéntanos un poco más (mínimo 15 caracteres).',1);$('roText').focus();return}
       if(CFG.POST_URL){
         sending=true;note('Enviando…');
