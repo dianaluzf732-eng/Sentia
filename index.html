@@ -1323,6 +1323,8 @@
 #ro .ro-st{color:#f59e0b;letter-spacing:2px;font-size:.95rem;line-height:1}
 #ro .ro-txt{margin:6px 0 0;font-size:.84rem;line-height:1.4;color:#334155;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 #ro .ro-card.open .ro-txt{display:block;-webkit-line-clamp:unset}
+#ro .ro-more{display:none;margin:4px 0 0;font-size:.78rem;font-weight:800;color:#2e8b2e}
+#ro .ro-card.long .ro-more{display:block}
 #ro .ro-who{margin:8px 0 0;font-size:.78rem;font-weight:800;color:#0f3d26}
 #ro .ro-who span{font-weight:600;color:#64748b}
 #ro .ro-ver{display:inline-block;margin-left:6px;font-style:normal;font-size:.68rem;font-weight:800;color:#047857;background:#d1fae5;padding:2px 8px;border-radius:99px}
@@ -1393,14 +1395,17 @@
       else if(d<0&&list.scrollLeft<=4)list.scrollTo({left:max,behavior:'smooth'});
       else list.scrollBy({left:d*step,behavior:'smooth'});
     }
-    /* Pase automático cada 5 s; se detiene del todo si la persona toca algo */
-    var tm=null,seen=false,stopped=false,still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* Pase automático cada 5 s; se pausa si la persona toca algo o abre una opinión, y se reanuda solo */
+    var tm=null,rs=null,seen=false;
     function delay(){return 5000} /* segundos entre opiniones, en milisegundos */
     function autoPlay(on){
-      clearTimeout(tm);tm=null;if(!on||still||stopped)return;
-      tm=setTimeout(function(){if(list.children.length>1&&fm.hidden)go(1);autoPlay(seen)},delay());
+      clearTimeout(tm);tm=null;if(!on)return;
+      tm=setTimeout(function(){
+        var o=list.querySelector('.ro-card.open');
+        if(o){o.classList.remove('open');var m=o.querySelector('.ro-more');if(m)m.textContent='Ver más ▾'}
+        if(list.children.length>1&&fm.hidden)go(1);autoPlay(seen)},delay());
     }
-    function halt(){stopped=true;autoPlay(false)}
+    function halt(){autoPlay(false);clearTimeout(rs);rs=setTimeout(function(){autoPlay(seen)},3000)}
     if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting;autoPlay(seen)},{threshold:.3}).observe(root);
     list.addEventListener('touchstart',halt,{passive:true});
     list.addEventListener('click',halt);
@@ -1424,8 +1429,11 @@
       if(q.city){var sp=document.createElement('span');sp.textContent=' · '+String(q.city).slice(0,40);w.appendChild(sp)}
       if(pending)c.setAttribute('data-pend','1');
       if(q.verified===true){var vb=document.createElement('i');vb.className='ro-ver';vb.textContent='✓ Compra verificada';w.appendChild(vb)}
-      c.appendChild(s);c.appendChild(p);c.appendChild(w);
-      c.addEventListener('click',function(){c.classList.toggle('open')});
+      var mo=document.createElement('p');mo.className='ro-more';mo.textContent='Ver más ▾';
+      c.appendChild(s);c.appendChild(p);c.appendChild(mo);c.appendChild(w);
+      c.addEventListener('click',function(){var o=c.classList.toggle('open');mo.textContent=o?'Ver menos ▴':'Ver más ▾'});
+      function chk(){if(p.scrollHeight>p.clientHeight+1||(p.clientHeight===0&&p.textContent.length>140))c.classList.add('long')}
+      setTimeout(chk,0);setTimeout(chk,500);window.addEventListener('load',chk);
       if(pending){list.insertBefore(c,list.firstChild)}
       else{list.appendChild(c);total++;sum+=n;setHead()}
       return c;
