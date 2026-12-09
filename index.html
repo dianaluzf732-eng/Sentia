@@ -976,10 +976,16 @@
       { key: "naranja", tag: "Sabor fresco", desc: "Hace que tu rutina diaria de fibra sea un momento fresco y agradable que nunca querrás saltarte: aroma y sabor a naranja, endulzado naturalmente con stevia.", ben: ["Aroma y sabor a naranja", "Fácil de tomar todos los días", "Se prepara en 1 minuto"] },
       { key: "vitaminas", tag: "Nutrición total", desc: "Potencian las defensas, activan el metabolismo y mantienen tu energía durante el día. Recuerda que más del 70% de tus defensas residen directamente en el intestino.", ben: ["inmune", "energia", "antiox"] },
     ];
+    // Orden de aparición en el slider: de mayor a menor relevancia
+    (function () {
+      var orden = ["probioticos","prebioticos","linaza","chia","teverde","nopal","berenjena","tenegro","jamaica","spirulina","manzana","salvado","alcachofa","kiwi","canela","algarrobo","stevia","naranja","vitaminas"];
+      benefitsData.sort(function (a, b) { return orden.indexOf(a.key) - orden.indexOf(b.key); });
+    })();
     let currentBenefitIdx = 0;
     let pendingBenefitReset = null;
     let filteredBenefits = benefitsData;
     let benefitsInterval = null;
+    let benefitsVisible = false;
     let benefitsImgsOn = false;
 
     function loadBenefitSlide(i) {
@@ -1077,12 +1083,22 @@
     }
 
     function startBenefitsAutoplay() {
-      if (benefitsInterval) clearInterval(benefitsInterval);
+      if (benefitsInterval) { clearInterval(benefitsInterval); benefitsInterval = null; }
+      if (!benefitsVisible) return;
       benefitsInterval = setInterval(advanceBenefit, 6000);
     }
 
     buildBenefitsCarousel();
-    startBenefitsAutoplay();
+    /* El slider corre solo cuando la sección está en pantalla */
+    (function () {
+      var box = document.getElementById('benefits-carousel');
+      if (box && 'IntersectionObserver' in window) {
+        new IntersectionObserver(function (en) {
+          benefitsVisible = en[0].isIntersecting;
+          startBenefitsAutoplay();
+        }, { threshold: 0.4 }).observe(box);
+      } else { benefitsVisible = true; startBenefitsAutoplay(); }
+    })();
 
     (function () {
       var box = document.getElementById('benefits-carousel');
