@@ -1935,9 +1935,19 @@
   #etaCard .eta-tile{flex:none;display:inline-flex;gap:3px;white-space:nowrap}
   #etaCard .eta-pay{display:flex;align-items:center;justify-content:center;gap:5px;font-size:11px;font-weight:600;line-height:1.25;color:#166534}
   #etaCard .eta-pay svg{width:14px;height:14px;flex:none}
+  #etaCard .eta-dates{flex-direction:column;gap:3px;max-width:none;margin:4px 0 6px}
+  #etaCard .eta-row{display:flex;align-items:center;justify-content:center;gap:10px}
+  #etaCard .eta-tile{width:52px;flex-direction:column;align-items:center;gap:0;background:#fff;border:1.5px solid #86efac;border-radius:8px;overflow:hidden;line-height:1.15}
+  #etaCard .eta-tile i{width:100%;background:#15803d;color:#fff;font-style:normal;font-size:9px;font-weight:800;text-transform:uppercase;padding:2px 0}
+  #etaCard .eta-tile b{font-size:19px;font-weight:900}
+  #etaCard .eta-tile em{font-style:normal;font-size:9px;font-weight:800;text-transform:uppercase;color:#16a34a;padding-bottom:2px}
+  #etaCard .eta-tile b{animation:etaNum 1.8s ease-in-out infinite}
+  #etaCard .eta-tile+span+.eta-tile b{animation-delay:.3s}
+  @keyframes etaNum{0%,60%,100%{transform:none}30%{transform:translateY(-2px) scale(1.18)}}
+  @media (prefers-reduced-motion:reduce){#etaCard .eta-tile b{animation:none}}
 </style>
 <div id="etaCard">
-  <div class="eta-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5h11v10H2z"/><path d="M13 9.5h4l3.5 3.5v3.5H13z"/><circle cx="6.5" cy="17.8" r="2" fill="#fff"/><circle cx="16.8" cy="17.8" r="2" fill="#fff"/></svg><span>Entrega estimada</span></div>
+  <div class="eta-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5h11v10H2z"/><path d="M13 9.5h4l3.5 3.5v3.5H13z"/><circle cx="6.5" cy="17.8" r="2" fill="#fff"/><circle cx="16.8" cy="17.8" r="2" fill="#fff"/></svg><span>&iquest;Cu&aacute;ndo te llega?</span></div>
   <div class="eta-dates" id="etaDates" role="group"><span class="eta-fallback">En 2 a 4 d&iacute;as h&aacute;biles</span></div>
   <div class="eta-pay"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#16a34a"/><path d="M6.5 12.5l3.6 3.6 7.4-7.6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pagas cuando lo recibes, sin riesgo</span></div>
 </div>
@@ -1966,9 +1976,9 @@
   var CUTOFF=15; // después de esta hora (formato 24 h) el pedido se despacha al día siguiente
   var now=new Date();if(now.getHours()>=CUTOFF)now=add(now,1);
   var a=addBiz(now,2),b=addBiz(now,4);
-  function tile(d){return '<b class="eta-tile">'+DS[d.getDay()]+' '+d.getDate()+' '+MS[d.getMonth()]+'</b>';}
+  function tile(d){return '<span class="eta-tile"><i>'+DS[d.getDay()]+'</i><b>'+d.getDate()+'</b><em>'+MS[d.getMonth()]+'</em></span>';}
   function lg(d){return DL[d.getDay()]+" "+d.getDate()+" de "+ML[d.getMonth()];}
-  box.innerHTML='<span>Entre el</span>'+tile(a)+'<span>y el</span>'+tile(b);
+  box.innerHTML='<span>Entre</span><span class="eta-row">'+tile(a)+'<span>y</span>'+tile(b)+'</span>';
   box.setAttribute("aria-label","Entrega estimada entre el "+lg(a)+" y el "+lg(b));
 })();
 </script>
